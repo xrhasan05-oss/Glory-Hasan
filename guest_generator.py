@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-DEV S A S A HASAN GLORY — Fast & Stable Guest Account Generator, Bio Updater & Clan Join Helper
+DEV Hasan GLORY — Fast & Stable Guest Account Generator, Bio Updater & Clan Join Helper
 - Direct-IP Smart Sequential Pacing & Debounced 429 Circuit Breaker
 - Rotating HTTP/HTTPS Proxy Support + Auto Dead-Proxy Cooldown
 - Legacy + v2 Token Grant Fallback, Reliable GetLoginData & Clan Join Retries
@@ -49,7 +49,7 @@ except Exception:
 # ==================== CONFIG ====================
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.abspath(
-    os.environ.get("S A S A HASAN_DATA_DIR")
+    os.environ.get("Hasan_DATA_DIR")
     or os.environ.get("DATA_DIR")
     or os.path.join(CURRENT_DIR, "data")
 )
@@ -108,9 +108,9 @@ class Config:
         "SAC": "es", "LK": "en", "VN": "vi", "BR": "pt", "NA": "en"
     }
 
-    BRAND = "Developer S A S A HASAN"
-    PASSWORD_PREFIX = "S A S A HASAN"
-    NICK_PREFIX = "S A S A HASAN"
+    BRAND = "Developer Hasan"
+    PASSWORD_PREFIX = "Hasan"
+    NICK_PREFIX = "Hasan"
 
 
 REGIONAL_IPS = {
@@ -397,7 +397,7 @@ def get_shared_generator_pool() -> ThreadPoolExecutor:
         if _SHARED_GEN_POOL is None:
             _SHARED_GEN_POOL = ThreadPoolExecutor(
                 max_workers=GEN_MAX_WORKERS,
-                thread_name_prefix="S A S A HASAN_gen",
+                thread_name_prefix="Hasan_gen",
             )
         return _SHARED_GEN_POOL
 
@@ -567,16 +567,16 @@ SUPERSCRIPT_DIGITS = "⁰¹²³⁴⁵⁶⁷⁸⁹"
 
 def normalize_name_prefix(prefix: Optional[str]) -> str:
     cleaned = str(prefix or "").replace(" ", "").strip()[:6]
-    return cleaned if cleaned else "S A S A HASAN"
+    return cleaned if cleaned else "Hasan"
 
 
-def generate_random_name(prefix: str = "S A S A HASAN") -> str:
+def generate_random_name(prefix: str = "Hasan") -> str:
     base = normalize_name_prefix(prefix)
     suffix = "".join(random.choices(SUPERSCRIPT_DIGITS, k=5))
     return f"{base}{suffix}"
 
 
-PASSWORD_BASE = "S A S A HASAN_OFFICIAL_"
+PASSWORD_BASE = "Hasan_OFFICIAL_"
 
 
 def generate_password() -> str:
@@ -1317,7 +1317,7 @@ class AccountGenerator:
     def create_one(
         cls,
         region: str = "BD",
-        prefix: str = "S A S A HASAN",
+        prefix: str = "Hasan",
         session: Optional[requests.Session] = None,
         custom_password: Optional[str] = None,
         output_filename: Optional[str] = None,
@@ -1645,7 +1645,7 @@ class AccountGenerator:
         cls,
         count: int = 4,
         region: str = "BD",
-        prefix: str = "S A S A HASAN",
+        prefix: str = "Hasan",
         active_mode: bool = True,
         callback=None,
         bio: Optional[str] = None,
@@ -1802,5 +1802,5 @@ class AccountGenerator:
         if not results and errs:
             cls.last_error = errs[-1]
             _emit(f"[DIAG] Upstream reason: {errs[-1]}")
-        _emit(f"Generated {len(results)}/{target_count} Developer S A S A HASAN accounts successfully.")
+        _emit(f"Generated {len(results)}/{target_count} Developer Hasan accounts successfully.")
         return results
