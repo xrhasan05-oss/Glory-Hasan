@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: 60k-glory-15min
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    healthCheckPath: /
+    envVars:
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: OWNER_PASSWORD
+        generateValue: true
